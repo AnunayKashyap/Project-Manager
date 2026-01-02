@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Project System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav style="background: #333; color: #fff; padding: 10px; display: flex; justify-content: space-between;">
+        <span id="user-display-name">Loading...</span>
+        <button id="logout-btn" style="width: auto; background: #dc3545;">Logout</button>
+    </nav>
+
+    <div class="dashboard-container" style="width: 90%; max-width: 1000px; margin: 20px auto;">
+        
+        <div id="admin-section" style="display: none;">
+            <h2>👤 Admin Dashboard</h2>
+            
+            <div style="background: #f9f9f9; padding: 15px; border: 1px solid #ddd; margin-bottom: 20px;">
+                <h3>➕ Create New Project</h3>
+                <form id="create-project-form">
+                    <input type="text" id="proj-name" placeholder="Project Name" required>
+                    <input type="text" id="proj-client" placeholder="Client Name" required>
+                    
+                    <select id="proj-category">
+                        <option value="Development">Development</option>
+                        <option value="Design">Design</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="SEO">SEO</option>
+                    </select>
+
+                    <select id="proj-lead-select" required>
+                        <option value="">Loading Leads...</option>
+                    </select>
+
+                    <button type="submit">Create Project</button>
+                </form>
+                </div>
+
+                <h3>📂 Active Projects</h3>
+                <table border="1" cellpadding="10" style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #eee;">
+                            <th>Project Name</th>
+                            <th>Client</th>
+                            <th>Category</th>
+                            <th>Assigned Lead</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-project-list">
+                        </tbody>
+                </table>
+
+                <hr style="margin: 30px 0; border: 1px solid #ddd;">
+
+                <h3>✅ Work Verification Queue</h3>
+                <p>These tasks have been approved by Project Leads and need your final sign-off.</p>
+
+                <table border="1" cellpadding="10" style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                    <thead>
+                        <tr style="background: #d4edda;">
+                            <th>Project</th>
+                            <th>Assigned To</th>
+                            <th>Task & Note</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-verify-list">
+                        </tbody>
+                </table>
+
+                <div id="no-verify-msg" style="display:none; text-align: center; margin-top: 20px; color: #666;">
+                    No tasks pending verification.
+                </div>
+
+            </div>
+            </div>
+
+            <div id="lead-section" style="display: none;">
+            <h2>⚡ Team Lead Dashboard</h2>
+
+            <div style="background: #fff3cd; padding: 15px; border: 1px solid #ffeeba; margin-bottom: 20px;">
+                <h3>📌 Assign New Task</h3>
+                <form id="assign-task-form">
+                    
+                    <label>Select Project:</label>
+                    <select id="lead-project-select" required>
+                        <option value="">Loading Projects...</option>
+                    </select>
+                    <br><br>
+
+                    <label>Assign to Member:</label>
+                    <select id="lead-member-select" required>
+                        <option value="">Loading Members...</option>
+                    </select>
+                    <br><br>
+
+                    <label>Task Description:</label>
+                    <textarea id="task-desc" placeholder="Describe the work to be done..." required style="width: 100%; height: 60px;"></textarea>
+                    
+                    <button type="submit" style="background: orange; color: black; margin-top: 10px;">Assign Task</button>
+                </form>
+
+                <hr style="margin: 30px 0; border: 1px solid #eee;">
+
+        <h3>🔎 Review Daily Updates</h3>
+        <p>The following tasks were marked as completed by your team today.</p>
+
+        <table border="1" cellpadding="10" style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+            <thead>
+                <tr style="background: #fff3cd;">
+                    <th>Project</th>
+                    <th>Member</th>
+                    <th>Task & Update Note</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="lead-review-list">
+                </tbody>
+        </table>
+
+        <div id="no-reviews-msg" style="display:none; text-align: center; margin-top: 20px; color: #666;">
+            No pending reviews at the moment.
+        </div>
+
+    </div>
+        </div>
+
+        <h3>📋 Tasks Overview</h3>
+        <div id="lead-task-list">
+            <p>Tasks will appear here later.</p>
+        </div>
+    </div>
+
+        <div id="member-section" style="display: none;">
+            <h2>🛠️ Team Member Workspace</h2>
+            <p>Please update your progress for today.</p>
+
+            <table border="1" cellpadding="10" style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                <thead>
+                    <tr style="background: #e3f2fd;">
+                        <th style="width: 20%;">Project</th>
+                        <th style="width: 30%;">Task Description</th>
+                        <th style="width: 35%;">Your Daily Note</th>
+                        <th style="width: 15%;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="member-task-list">
+                    </tbody>
+            </table>
+            
+            <div id="no-tasks-msg" style="display:none; text-align: center; margin-top: 20px;">
+                No pending tasks for today. Great job!
+            </div>
+        </div>
+
+        <div id="sales-section" style="display: none; border: 2px solid green; padding: 20px;">
+            <h2>💰 Sales Panel</h2>
+            <p>Upload Leads and track conversions.</p>
+        </div>
+
+        <div id="loading-msg">Verifying Role...</div>
+    </div>
+
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/roles.js"></script>
+</body>
+</html>
